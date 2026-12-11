@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр Вайтов — татуировки · студия Valhalla</title>
+<meta name="description" content="Татуировки любой сложности. Александр Вайтов, более 10 лет в тату. Студия Valhalla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f141c;
+    --card:#161d28;
+    --line:rgba(255,255,255,.08);
+    --text:#eef1f6;
+    --muted:#b4bcc9;
+    --gold:#c9a24a;
+    --gold-soft:rgba(201,162,74,.18);
+    --blue:#2a4a7a;
+    --display:"Montserrat", system-ui, sans-serif;
+    --body:"Inter", system-ui, sans-serif;
+    --m:clamp(16px,3vw,40px);
+    --gap:clamp(72px,9vw,128px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;width:100%;height:auto;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .container{width:min(1200px,100% - 2*var(--m));margin-inline:auto}
+
+  /* background glow */
+  .glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none}
+  .glow-gold{width:520px;height:520px;background:var(--gold);top:-160px;right:-160px}
+  .glow-blue{width:620px;height:620px;background:var(--blue);bottom:-200px;left:-200px;opacity:.45}
+
+  /* top info bar */
+  .topbar{background:#0b1017;font-size:13px;color:var(--muted)}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;gap:8px var(--m);min-height:44px;padding-block:10px;flex-wrap:wrap}
+  .topbar a{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .topbar a:hover{color:var(--gold)}
+  .topbar i{color:var(--gold)}
+
+  /* header */
+  .header{position:sticky;top:0;z-index:20;background:rgba(15,20,28,.94);backdrop-filter:blur(10px)}
+  .header .container{display:flex;justify-content:space-between;align-items:center;height:72px;gap:24px}
+  .logo{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+  .logo span{color:var(--gold)}
+  .nav{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--muted)}
+  .nav a{transition:color .2s}
+  .nav a:hover{color:var(--text)}
+  .btn-sm{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#0f141c;padding:12px 20px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;transition:transform .25s ease,background .25s ease}
+  .btn-sm:hover{background:#dcb865;transform:translateY(-2px)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+  .btn-gold{background:var(--gold);color:#0f141c}
+  .btn-gold:hover{background:#dcb865;transform:translateY(-2px)}
+  .btn-ghost{background:#1b2431;color:var(--text)}
+  .btn-ghost:hover{color:var(--gold);transform:translateY(-2px)}
+
+  /* hero */
+  .hero{position:relative;min-height:calc(100svh - 112px);display:flex;align-items:center;padding:clamp(56px,9vw,120px) 0}
+  .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .hero-media img{height:100%;object-position:50% 35%;opacity:.22;filter:saturate(.6) contrast(1.05)}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 20%,rgba(15,20,28,.55) 70%,rgba(15,20,28,.85))}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,162,74,.1);padding:8px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .badge b{color:var(--gold);font-weight:700}
+  .hero h1{margin-top:28px;font-family:var(--display);font-weight:900;font-size:clamp(36px,6.4vw,92px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+  
+  .hero-sub{margin-top:32px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--muted);max-width:44ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:44px}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px;max-width:560px}
+  .stat{background:var(--card);padding:22px 24px}
+  .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--text)}
+  .stat b i{color:var(--gold);font-size:.7em;margin-right:10px;vertical-align:middle}
+  .stat span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+  .scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-hint::after{content:"";width:2px;height:36px;background:var(--gold);animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* section heads */
+  section{padding-block:var(--gap)}
+  .tagline{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .tagline::before{content:"";width:28px;height:1px;background:var(--gold)}
+  .sec-title{margin-top:18px;margin-bottom:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,56px);line-height:1.12;letter-spacing:-.01em;text-transform:uppercase;overflow-wrap:anywhere}
+  .sec-head{margin-bottom:clamp(40px,5vw,72px)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .portrait{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card);max-height:560px;width:100%;max-width:420px}
+  .portrait img{height:100%;object-position:50% 30%}
+    .about-text p{margin-top:22px;color:var(--muted);max-width:58ch}
+  .about-text .lead{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.2vw,28px);line-height:1.35;color:var(--text);margin-top:28px}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:48px}
+  .fact{background:var(--card);padding:24px;transition:background .3s ease}
+  .fact:hover{background:#1b2431}
+  .fact i{color:var(--gold);font-size:20px}
+  .fact b{display:block;margin-top:14px;font-family:var(--display);font-weight:800;font-size:clamp(26px,2.6vw,36px);line-height:1}
+  .fact span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+
+  /* work */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+  .shot{position:relative;overflow:hidden;background:var(--card);aspect-ratio:4/5;margin:0;transition:background .4s ease}
+  .shot img{height:100%;object-position:50% 40%;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+  .shot:hover{background:#1b2431}
+  .shot:hover img{transform:scale(1.05)}
+  .shot figcaption{position:absolute;left:12px;bottom:12px;right:12px;padding:6px 10px;background:rgba(15,20,28,.9);font-size:14px;line-height:1.35;font-weight:500}
+
+  /* before / after */
+  .ba-rows{display:grid;gap:clamp(64px,8vw,104px)}
+  .ba-pair h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.2vw,28px);line-height:1.2;margin-bottom:28px}
+  .ba-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m)}
+  .ba-row figure{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:520px;background:var(--card);margin:0}
+  .ba-row img{height:100%;object-position:50% 40%}
+  .ba-row figcaption{position:absolute;left:14px;top:14px;padding:6px 12px;font-family:var(--display);font-weight:700;font-size:14px;background:rgba(15,20,28,.9)}
+  .ba-row figure.after figcaption{background:var(--gold);color:#0f141c}
+  .ba-row figure{overflow:hidden}
+  .ba-note{margin-top:20px;font-size:16px;line-height:1.5;color:var(--muted);max-width:52ch}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .contact-list{display:grid;gap:1px;background:var(--line);margin-top:0}
+  .contact-item{display:flex;align-items:center;gap:20px;background:var(--card);padding:24px;transition:background .3s ease}
+  .contact-item:hover{background:#1b2431}
+  .contact-icon{width:52px;height:52px;flex:none;display:grid;place-items:center;background:rgba(201,162,74,.12);color:var(--gold);font-size:20px}
+  .contact-item h4{font-family:var(--display);font-size:15px;font-weight:700}
+  .contact-item p{font-size:15px;color:var(--muted);margin-top:4px}
+  .contacts .lead{color:var(--muted);margin-top:22px;max-width:52ch}
+  .contacts .btn{margin-top:36px}
+
+  /* aftercare */
+  .care-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,64px)}
+  .care-steps > div{background:var(--card);padding:28px 26px}
+  .care-steps h3{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.25}
+  .care-steps p{margin-top:14px;font-size:16px;line-height:1.6;color:var(--muted)}
+  .care-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m);margin-top:clamp(48px,6vw,80px)}
+  .care-lists h3{font-family:var(--display);font-weight:700;font-size:20px;padding-bottom:12px}
+  .care-lists ul{list-style:none;margin-top:4px;background:var(--card);padding:4px 22px}
+  .care-lists li{position:relative;padding:14px 0 14px 28px;font-size:16px;line-height:1.55;color:var(--muted)}
+  .care-lists li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:2px;background:var(--gold)}
+  .care-lists .no li::before{background:#b5523f}
+  .care-warn{margin-top:clamp(40px,5vw,64px);padding:24px 26px;background:var(--card);font-size:16px;line-height:1.6;color:var(--text);max-width:60ch}
+  .care-warn b{font-family:var(--display);font-weight:700;display:block;margin-bottom:6px}
+
+  .ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-0.2em}
+  .btn .ic:last-child{transition:transform .3s ease}
+  .btn:hover .ic:last-child{transform:translateX(4px)}
+
+  /* circular carousel */
+  .carousel{position:relative;height:clamp(380px,46vw,560px);overflow:hidden;perspective:2500px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;margin-top:clamp(56px,7vw,96px)}
+  .carousel:active{cursor:grabbing}
+  .car-stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .car-card{position:absolute;left:0;top:0;aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--card);transform-style:preserve-3d;will-change:transform,opacity}
+  .car-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transform-origin:center;will-change:transform}
+  .car-shade{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
+  .car-fade{position:absolute;top:0;bottom:0;width:20%;z-index:5;pointer-events:none}
+  .car-fade.l{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+  .car-fade.r{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+  .carousel.reveal{transform:translateY(40px)}
+  .carousel.reveal.in{transform:none}
+  .carousel:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+  /* footer */
+  footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
+  footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+  footer .logo{color:var(--text);font-size:14px}
+
+  /* motion */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---- refinement: soft shapes, rounded surfaces, scroll reveal for the master ---- */
+  :root{--radius:24px;--arch:200px 200px 28px 28px}
+  body{text-rendering:optimizeLegibility}
+  .btn,.btn-sm,.badge{border-radius:999px}
+  .btn{padding:17px 30px}
+  .btn-gold{box-shadow:0 10px 30px -14px rgba(201,162,74,.6)}
+  .shot,.car-card,.ba-row figure{border-radius:var(--radius)}
+  .shot img,.ba-row img{border-radius:0}
+  .shot{overflow:hidden}
+  .ba-row figure{overflow:hidden;border-radius:20px}
+  .stat,.fact,.care-steps>div,.contact-item,.care-warn,.care-lists ul{border-radius:20px}
+  .stats,.facts,.care-steps{gap:14px;background:none}
+  .care-lists ul{background:var(--card)}
+  .hero-media img{border-radius:0}
+  .stats .stat{background:var(--card)}
+  .facts .fact{background:var(--card)}
+  .contact-list{gap:14px;background:none}
+  .contact-item{background:var(--card)}
+  .contact-icon{border-radius:50%}
+  .portrait{border-radius:var(--arch);overflow:visible;isolation:isolate}
+  .portrait img{border-radius:var(--arch)}
+  .portrait::after{display:none}
+  .portrait::before{content:"";position:absolute;z-index:-1;inset:-20px 20px 20px -20px;border-radius:var(--arch);background:rgba(201,162,74,.16)}
+  .portrait-reveal{opacity:1;transform:none;clip-path:inset(14% 14% 14% 14% round var(--arch));transition:clip-path 1.6s cubic-bezier(.2,.7,.1,1)}
+  .portrait-reveal img{transform:scale(1.25);transition:transform 2.2s cubic-bezier(.2,.7,.1,1)}
+  .portrait-reveal.in{clip-path:inset(0 0 0 0 round var(--arch))}
+  .portrait-reveal.in img{transform:scale(1)}
+  .flourish{display:block;width:clamp(120px,14vw,200px);height:auto;margin-top:18px;overflow:visible}
+  .flourish path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.1,1) .2s}
+  .in .flourish path,.sec-head.in .flourish path,.reveal.in .flourish path{stroke-dashoffset:0}
+  .ba-note{background:var(--card);border-radius:16px;padding:14px 18px;max-width:58ch}
+  .tagline{display:none}
+  .sec-title{letter-spacing:-.005em}
+  .scroll-hint{display:none}
+  .contacts .btn{border-radius:999px}
+  .nav a{transition:color .25s ease}
+  .header{border-bottom:none}
+  .topbar{border-radius:0}
+
+  @media (max-width:900px){
+    .nav{display:none}
+    .about,.contacts{grid-template-columns:1fr}
+    .portrait{margin-inline:auto}
+    .hero-media::after{background:linear-gradient(180deg,rgba(15,20,28,.6),var(--bg) 90%)}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .topbar .hide-m{display:none}
+    .care-steps{grid-template-columns:1fr}
+    .care-lists{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    section{padding-block:clamp(64px,16vw,88px)}
+    .hero{min-height:auto;padding-block:48px 72px}
+    .scroll-hint{display:none}
+    .hero h1{font-size:clamp(38px,11vw,52px);line-height:1.04}
+    .hero-sub{margin-top:24px}
+    .hero-cta{margin-top:32px}
+    .hero-cta .btn{width:100%;justify-content:center}
+    .stats{margin-top:36px}
+    .stat{padding:20px}
+    .about{gap:40px}
+    .facts{margin-top:40px}
+    .grid{grid-template-columns:1fr;gap:40px}
+    .ba-row{gap:20px}
+    .ba-row figcaption{left:10px;top:10px;font-size:13px;padding:5px 9px}
+    .contact-item{padding:20px}
+    .topbar{font-size:13px}
+    .grid
+    .stats{grid-template-columns:1fr}
+    .btn-sm span{display:none}
+    .ba-row{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal,.portrait-reveal{opacity:1;transform:none;clip-path:none}
+    .flourish path{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<div class="glow glow-gold" aria-hidden="true"></div>
+<div class="glow glow-blue" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="container">
+    <a href="https://yandex.ru/maps/org/valhalla/83660881931/?ll=38.137014%2C55.901884&z=17" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Студия Valhalla на Яндекс Картах</span></a>
+    <a class="hide-m" href="https://vk.ru/vaitovtattoo" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>vk.ru/vaitovtattoo</span></a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="#top" class="logo">Вайтов<span>.</span> Тату</a>
+    <nav class="nav">
+      <a href="#work">Работы</a>
+      <a href="#before">До / После</a>
+      <a href="#care">Уход</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn-sm" href="https://vk.ru/vaitovtattoo" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Написать</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true"><img src="photos/work-01.jpg" alt=""></div>
+    <div class="container">
+      <h1>Тату любой сложности</h1>
+      <p class="hero-sub">Александр Вайтов. Более 10 лет в тату, студия Valhalla.</p>
+      <div class="stats">
+        <div class="stat"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.48 12.89 1.52 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><circle cx="12" cy="8" r="6"/></svg>10+</b><span>лет в тату</span></div>
+        <div class="stat"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>Любой</b><span>сложности</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="https://vk.ru/vaitovtattoo" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать в VK<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="scroll-hint">Листайте ниже</div>
+  </section>
+
+  <section id="about">
+    <div class="container about">
+      <figure class="portrait portrait-reveal"><img src="photos/master.jpg" alt="Александр Вайтов за работой"></figure>
+      <div class="about-text reveal">
+        <h2 class="sec-title">Александр Вайтов</h2>
+        <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 14 C 36 2, 62 22, 104 12 S 170 2, 218 12"/></svg>
+        <p class="lead">Татуировки любой сложности.</p>
+        <p>Более 10 лет в тату. Работаю в студии Valhalla.</p>
+        <div class="facts">
+          <div class="fact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>10+</b><span>лет в тату</span></div>
+          <div class="fact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><b>Любой</b><span>уровень сложности</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">Мои татуировки</h2>
+        <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 14 C 36 2, 62 22, 104 12 S 170 2, 218 12"/></svg>
+      </div>
+      <div class="grid">
+        <figure class="shot reveal"><img src="photos/work-01.jpg" alt="Рукав, чёрно-серый реализм"><figcaption>Реализм, чёрно-серый</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-02.jpg" alt="Предплечье, крест и текст молитвы"><figcaption>Крест и текст</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-03.jpg" alt="Предплечье, ангел с мечом"><figcaption>Ангел с мечом</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-04.jpg" alt="Предплечье, дракон"><figcaption>Дракон</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-05.jpg" alt="Предплечье, крыло"><figcaption>Крыло</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-06.jpg" alt="Предплечье, кинжал с крыльями"><figcaption>Кинжал с крыльями</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-07.jpg" alt="Предплечье, знак Берсерка"><figcaption>Знак Берсерка</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-08.jpg" alt="Предплечье, механика"><figcaption>Механика</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-09.jpg" alt="Предплечье, портрет"><figcaption>Портрет</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-11.jpg" alt="Предплечье, чёрно-серый рисунок"><figcaption>Чёрно-серый рисунок</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-12.jpg" alt="Рукав, крест и текст"><figcaption>Крест и текст, рукав</figcaption></figure>
+        <figure class="shot reveal"><img src="photos/work-13.jpg" alt="Предплечье, ангел"><figcaption>Ангел</figcaption></figure>
+      </div>
+      <div class="carousel reveal" id="carousel" tabindex="0" aria-label="Карусель работ, можно листать мышью и пальцем">
+        <div class="car-stage" id="carStage"></div>
+        <div class="car-fade l" aria-hidden="true"></div>
+        <div class="car-fade r" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="before">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">До и после</h2>
+        <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 14 C 36 2, 62 22, 104 12 S 170 2, 218 12"/></svg>
+      </div>
+      <div class="ba-rows">
+        <div class="ba-pair reveal">
+          <h3>Плечо</h3>
+          <div class="ba-row">
+            <figure><img src="photos/before-1.jpg" alt="Старая татуировка на плече до перекрытия"><figcaption>До</figcaption></figure>
+            <figure class="after"><img src="photos/after-1.jpg" alt="Медведь на плече после перекрытия"><figcaption>После</figcaption></figure>
+          </div>
+          <p class="ba-note">Старая татуировка на плече перекрыта новым рисунком: медведь.</p>
+        </div>
+        <div class="ba-pair reveal">
+          <h3>Голень</h3>
+          <div class="ba-row">
+            <figure><img src="photos/before-2.jpg" alt="Старая роза на голени до переработки"><figcaption>До</figcaption></figure>
+            <figure class="after"><img src="photos/after-2.jpg" alt="Новая работа на голени после переработки"><figcaption>После</figcaption></figure>
+          </div>
+          <p class="ba-note">Старая роза на голени и новая работа на этом же месте.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">Уход за тату</h2>
+        <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 14 C 36 2, 62 22, 104 12 S 170 2, 218 12"/></svg>
+      </div>
+      <div class="care-steps reveal">
+        <div>
+          <h3>Первые 3 дня</h3>
+          <p>Тату заживает как ожог: кожа краснеет, тянет, слегка отекает. Это нормально. Снимите плёнку через 2–4 часа, промойте прохладной водой с мягким мылом без отдушек и аккуратно промокните чистым бумажным полотенцем.</p>
+        </div>
+        <div>
+          <h3>Заживление, 2–4 недели</h3>
+          <p>Кожа шелушится, зудит и бледнеет. Тонким слоем наносите несмываемый крем без отдушек 2–3 раза в день. Корочки не срывайте: они сами отпадут через 1–2 недели.</p>
+        </div>
+        <div>
+          <h3>Когда обратиться</h3>
+          <p>Если сильная боль, жар, гной, непрекращающаяся краснота, которая расползается, или запах из раны, сразу идите к врачу и сообщите мастеру.</p>
+        </div>
+      </div>
+      <div class="care-lists reveal">
+        <div>
+          <h3>Можно</h3>
+          <ul>
+            <li>Мыть место мягким мылом 2–3 раза в день и сразу сушить промокашкой</li>
+            <li>Наносить тонкий слой крема без отдушек, когда кожа сухая</li>
+            <li>Носить свободную одежду, которая не трёт место</li>
+            <li>Защищать свежую работу от солнца, когда заживление закончилось, пользуясь солнцезащитным кремом</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Нельзя</h3>
+          <ul>
+            <li>Срывать корочки, чесать и трогать место немытыми руками</li>
+            <li>Загорать, ходить в солярий и держать тату на прямом солнце до полного заживления</li>
+            <li>Париться, купаться в бассейне, море и открытых водоёмах, пока кожа не заживёт</li>
+            <li>Наносить мази и кремы с отдушками, спиртом или вазелином толстым слоем</li>
+            <li>Пить алкоголь в первые дни и трогать место во время заживления</li>
+          </ul>
+        </div>
+      </div>
+      <p class="care-warn reveal"><b>Важно</b>Это общие рекомендации. Уточняйте у мастера, какой крем и что именно нужно для вашей работы.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container contacts">
+      <div class="reveal">
+        <h2 class="sec-title">Напишите мне</h2>
+        <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 14 C 36 2, 62 22, 104 12 S 170 2, 218 12"/></svg>
+        <p class="lead">Студия Valhalla. Пишите в VK, там обсуждаем эскиз и запись.</p>
+        <a class="btn btn-gold" href="https://vk.ru/vaitovtattoo" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>vk.ru/vaitovtattoo</a>
+      </div>
+      <div class="contact-list reveal">
+        <a class="contact-item" href="https://yandex.ru/maps/org/valhalla/83660881931/?ll=38.137014%2C55.901884&z=17" target="_blank" rel="noopener">
+          <div class="contact-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Студия Valhalla</h4><p>Открыть на Яндекс Картах</p></div>
+        </a>
+        <a class="contact-item" href="https://vk.ru/vaitovtattoo" target="_blank" rel="noopener">
+          <div class="contact-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
+          <div><h4>ВКонтакте</h4><p>Эскизы и запись</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span class="logo">Александр Вайтов<span>.</span></span>
+    <span>Студия Valhalla · © 2026</span>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll, once per element.
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+    const pio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); pio.unobserve(e.target); }
+      });
+    }, { threshold: 0.35, rootMargin: '0px 0px -18% 0px' });
+    document.querySelectorAll('.portrait-reveal').forEach((el) => pio.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('in'));
+    document.querySelectorAll('.portrait-reveal').forEach((el) => el.classList.add('in'));
+  }
+
+  // Circular carousel: cylinder of the work photos, drift autoplay, drag with momentum, snap, focus on click.
+  (() => {
+    const box = document.getElementById('carousel');
+    const stage = document.getElementById('carStage');
+    if (!box) return;
+    const items = [
+      { src: 'photos/work-01.jpg', alt: 'Рукав, чёрно-серый реализм' },
+      { src: 'photos/work-02.jpg', alt: 'Предплечье, крест и текст молитвы' },
+      { src: 'photos/work-03.jpg', alt: 'Предплечье, ангел с мечом' },
+      { src: 'photos/work-04.jpg', alt: 'Предплечье, дракон' },
+      { src: 'photos/work-05.jpg', alt: 'Предплечье, крыло' },
+      { src: 'photos/work-06.jpg', alt: 'Предплечье, кинжал с крыльями' },
+      { src: 'photos/work-07.jpg', alt: 'Предплечье, знак Берсерка' },
+      { src: 'photos/work-08.jpg', alt: 'Предплечье, механика' },
+      { src: 'photos/work-09.jpg', alt: 'Предплечье, портрет' },
+      { src: 'photos/work-11.jpg', alt: 'Предплечье, чёрно-серый рисунок' },
+      { src: 'photos/work-12.jpg', alt: 'Рукав, крест и текст' },
+      { src: 'photos/work-13.jpg', alt: 'Предплечье, ангел' }
+    ];
+    // Settings taken from the supplied config.
+    const cfg = { cardWidth: 220, gap: 25, tilt: -5, perspective: 2500, speed: 14, direction: -1,
+                  interval: 3, momentum: 0.6, snap: true, parallax: 0.3, stretch: 0.5,
+                  depthFade: 0.55, innerShade: 0.6, cornerRadius: 12 };
+    const N = items.length, step = 360 / N;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = items.map((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'car-card';
+      el.style.borderRadius = cfg.cornerRadius + 'px';
+      el.innerHTML = '<img src="' + it.src + '" alt="' + it.alt + '" draggable="false" loading="lazy"><div class="car-shade"></div>';
+      el.addEventListener('click', (e) => { if (!moved) focusOn(i); });
+      stage.appendChild(el);
+      return el;
+    });
+    let R = 0, angle = 0, vel = 0, dragging = false, paused = false, moved = 0, lastX = 0, lastT = 0, snapTo = null;
+    const wrap = (d) => ((d + 540) % 360) - 180;
+    const rad = (d) => d * Math.PI / 180;
+
+    function layout() {
+      const w = Math.min(cfg.cardWidth, box.clientWidth * 0.5);
+      R = (w + cfg.gap) * N / (2 * Math.PI);
+      cards.forEach((el, i) => {
+        el.style.width = w + 'px';
+        el.style.marginLeft = (-w / 2) + 'px';
+        el.style.marginTop = (-w / 2) + 'px';
+        el.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px)';
+      });
+      render();
+    }
+
+    function render() {
+      stage.style.transform = 'translate(-50%,-50%) rotateX(' + cfg.tilt + 'deg) rotateY(' + angle + 'deg)';
+      cards.forEach((el, i) => {
+        const world = i * step + angle;
+        const t = (1 + Math.cos(rad(world))) / 2;          // 1 at the front, 0 at the back
+        const w = Math.abs(wrap(world));
+        el.style.opacity = (1 - cfg.depthFade * (1 - t)).toFixed(3);
+        el.style.zIndex = Math.round(t * 100);
+        const sc = 1 + cfg.stretch * 0.06 * t;
+        el.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px) scale(' + sc.toFixed(3) + ')';
+        el.querySelector('.car-shade').style.opacity = (cfg.innerShade * (1 - t)).toFixed(3);
+        el.querySelector('img').style.transform = 'translateX(' + (-Math.sin(rad(world)) * cfg.parallax * 18).toFixed(2) + '%) scale(1.25)';
+        el.dataset.angle = w.toFixed(1);
+      });
+    }
+
+    function focusOn(i) {
+      const target = angle + wrap(-i * step - angle);
+      snapTo = target; vel = 0;
+    }
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!dragging) {
+        if (snapTo !== null) {
+          angle += (snapTo - angle) * Math.min(1, dt * 7);
+          if (Math.abs(snapTo - angle) < 0.05) { angle = snapTo; snapTo = null; }
+        } else if (Math.abs(vel) > 0.02) {
+          angle += vel; vel *= Math.pow(cfg.momentum, dt * 60);
+        } else {
+          vel = 0;
+          if (cfg.snap) {
+            const near = Math.round(angle / step) * step;
+            angle += (near - angle) * Math.min(1, dt * 6);
+          }
+          if (!paused && !reduce) angle += cfg.direction * cfg.speed * 0.4 * dt;
+        }
+        angle = ((angle % 360) + 360) % 360;
+        render();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    box.addEventListener('pointerdown', (e) => {
+      dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); snapTo = null; vel = 0;
+      box.setPointerCapture(e.pointerId);
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX; moved += Math.abs(dx); lastX = e.clientX;
+      const dtm = Math.max(8, performance.now() - lastT); lastT = performance.now();
+      angle += dx * 0.25;
+      vel = (dx * 0.25) * (16 / dtm);
+      render();
+    });
+    const endDrag = () => { if (!dragging) return; dragging = false; };
+    box.addEventListener('pointerup', endDrag);
+    box.addEventListener('pointercancel', endDrag);
+    box.addEventListener('mouseenter', () => paused = true);
+    box.addEventListener('mouseleave', () => paused = false);
+    box.addEventListener('focus', () => paused = true);
+    box.addEventListener('blur', () => paused = false);
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { focusOn(((Math.round(-angle / step) % N) + N + 1) % N); }
+      if (e.key === 'ArrowLeft')  { focusOn(((Math.round(-angle / step) % N) + N - 1) % N); }
+    });
+    window.addEventListener('resize', layout);
+    layout();
+    if (!reduce) requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
